@@ -1,0 +1,397 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 3806
+>>
+stream
+0.5670000000000001 w
+0 G
+0.05 0.11 0.2 rg
+0. 841.8899999999999864 595.2799999999999727 -164.4094488188976584 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+0.255 0.882 0.933 rg
+51.0236220472441033 788.0317322834645211 Td
+(SUPER 300 – PROMPTATHON) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+51.0236220472441033 728.5041732283464171 Td
+(Department of Computer Engineering and Applications · GLA University) Tj
+ET
+BT
+/F2 20 Tf
+23. TL
+0.067 0.133 0.251 rg
+51.0236220472441033 643.4648031496062686 Td
+(Disaster Preparedness Assistant) Tj
+ET
+BT
+/F2 15 Tf
+17.25 TL
+0.067 0.133 0.251 rg
+51.0236220472441033 608.3151968503937042 Td
+(Objectives) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 579.1183464566928478 Td
+(Build a locally relevant preparation checklist from reviewed official sources, with offline-friendly emergency) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 564.9451181102361943 Td
+(contacts.) Tj
+ET
+BT
+/F2 15 Tf
+17.25 TL
+0.067 0.133 0.251 rg
+51.0236220472441033 542.2679527559055259 Td
+(Step-by-step implementation) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 513.0711023622046696 Td
+(1. Understand the users: Student households, Campus safety clubs.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 490.3939370078739444 Td
+(2. Plan these pages: Prepare, My Checklist, Emergency Kit, Contacts and Sources.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 467.716771653543276 Td
+(3. Store these records: guides\(id,hazard,title,steps,source_url,reviewed_on\),) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 453.5435433070865656 Td
+(checklist_items\(user_id,guide_id,label,completed\), kit_items\(user_id,name,quantity,expiry\),) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 439.3703149606298552 Td
+(contacts\(user_id,label,phone\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 416.69314960629913 Td
+(4. Build the interface: Check every page, button and form before connecting the backend.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 394.0159842519684616 Td
+(5. Add the backend: Connect validation, saved records and the AI-assisted feature.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 371.3388188976377364 Td
+(6. Finish and deploy: Test the application, capture screenshots and prepare for viva.) Tj
+ET
+BT
+/F2 15 Tf
+17.25 TL
+0.067 0.133 0.251 rg
+51.0236220472441033 348.6616535433070112 Td
+(Final deliverables) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 319.4648031496061549 Td
+(Deploy "Disaster Preparedness Assistant" and submit its working website URL, screenshots of Prepare and) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 305.2915748031495013 Td
+(Contacts and Sources, and a short demo showing select flood preparedness and show the corresponding) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 291.1183464566928478 Td
+(reviewed guide. Include setup and seed instructions, a README explaining guides storage and permissions,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 276.9451181102360806 Td
+(the six completed test results, and whether the assistive feature uses an API or a labelled mock. Be ready in the) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 262.7718897637794271 Td
+(viva to explain how the app achieves this outcome: Build a locally relevant preparation checklist from reviewed) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.216 0.255 0.318 rg
+51.0236220472441033 248.5986614173227736 Td
+(official sources, with offline-friendly emergency contacts.) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.471 0.51 0.569 rg
+51.0236220472441033 25.5118110236220446 Td
+(Super 300 · Page 1 of 1) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261209102725+05'30')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000004010 00000 n 
+0000005827 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000004067 00000 n 
+0000004192 00000 n 
+0000004322 00000 n 
+0000004455 00000 n 
+0000004592 00000 n 
+0000004715 00000 n 
+0000004844 00000 n 
+0000004976 00000 n 
+0000005112 00000 n 
+0000005240 00000 n 
+0000005367 00000 n 
+0000005496 00000 n 
+0000005629 00000 n 
+0000005731 00000 n 
+0000006075 00000 n 
+0000006161 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <1FCD14FD43EC0F370027FAC51E400D82> <1FCD14FD43EC0F370027FAC51E400D82> ]
+>>
+startxref
+6265
+%%EOF

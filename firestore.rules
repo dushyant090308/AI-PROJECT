@@ -1,0 +1,199 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core validation primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && isValidId(userId)
+        && request.auth.uid == userId;
+    }
+
+    function isValidHazard(h) {
+      return h is string && h in ['flood', 'earthquake', 'fire', 'landslide', 'cyclone', 'others'];
+    }
+
+    function isValidIsoTimestamp(ts) {
+      return ts is string && ts.size() >= 10 && ts.size() <= 40;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'updated_at'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'updated_at'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.role is string
+        && data.role == 'user'
+        && isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidChecklistItem(data, userId, itemId) {
+      return data.keys().hasAll(['id', 'user_id', 'guide_id', 'hazard', 'label', 'completed', 'is_custom', 'sort_order', 'updated_at'])
+        && data.keys().hasOnly(['id', 'user_id', 'guide_id', 'hazard', 'label', 'labelHi', 'completed', 'is_custom', 'sort_order', 'deleted', 'updated_at'])
+        && data.id is string
+        && data.id == itemId
+        && data.user_id is string
+        && data.user_id == userId
+        && data.user_id == request.auth.uid
+        && data.guide_id is string
+        && data.guide_id.size() >= 1
+        && data.guide_id.size() <= 128
+        && isValidHazard(data.hazard)
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 100
+        && (!('labelHi' in data) || data.labelHi == null || (data.labelHi is string && data.labelHi.size() <= 200))
+        && data.completed is bool
+        && data.is_custom is bool
+        && data.sort_order is int
+        && (!('deleted' in data) || data.deleted is bool)
+        && isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidKitItem(data, userId, itemId) {
+      return data.keys().hasAll(['id', 'user_id', 'name', 'quantity', 'expiry', 'updated_at'])
+        && data.keys().hasOnly(['id', 'user_id', 'name', 'quantity', 'expiry', 'deleted', 'updated_at'])
+        && data.id is string
+        && data.id == itemId
+        && data.user_id is string
+        && data.user_id == userId
+        && data.user_id == request.auth.uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.quantity is int
+        && data.quantity >= 1
+        && data.quantity <= 999
+        && (data.expiry == null || (data.expiry is string && data.expiry.size() == 10 && data.expiry.matches('^\\d{4}-\\d{2}-\\d{2}$')))
+        && (!('deleted' in data) || data.deleted is bool)
+        && isValidIsoTimestamp(data.updated_at);
+    }
+
+    function isValidPersonalContact(data, userId, itemId) {
+      return data.keys().hasAll(['id', 'user_id', 'label', 'phone', 'is_official', 'category', 'updated_at'])
+        && data.keys().hasOnly(['id', 'user_id', 'label', 'labelHi', 'phone', 'is_official', 'category', 'deleted', 'updated_at'])
+        && data.id is string
+        && data.id == itemId
+        && data.user_id is string
+        && data.user_id == userId
+        && data.user_id == request.auth.uid
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 50
+        && (!('labelHi' in data) || data.labelHi == null || (data.labelHi is string && data.labelHi.size() <= 100))
+        && data.phone is string
+        && data.phone.size() >= 10
+        && data.phone.size() <= 16
+        && data.phone.matches('^\\+91[1-9]\\d{9,10}$')
+        && data.is_official is bool
+        && data.is_official == false
+        && data.category is string
+        && data.category == 'personal'
+        && (!('deleted' in data) || data.deleted is bool)
+        && isValidIsoTimestamp(data.updated_at);
+    }
+
+    // Startup connectivity check document (read-only)
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Official reviewed guides (publicly readable, client writes blocked)
+    match /guides/{guideId} {
+      allow get: if isValidId(guideId);
+      allow list: if resource.data.source_url is string && resource.data.reviewed_on is string;
+      allow create, update, delete: if false;
+    }
+
+    // User profile & private synced subcollections (PII isolated per verified owner)
+    match /users/{userId} {
+      allow get: if isVerifiedOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && exists(/databases/$(database)/documents/users/$(userId)) == false;
+      allow update: if isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updated_at']);
+      allow delete: if false;
+
+      match /checklist_items/{itemId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(itemId);
+        allow list: if isVerifiedOwner(userId) && resource.data.user_id == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidChecklistItem(incoming(), userId, itemId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && isValidChecklistItem(incoming(), userId, itemId)
+          && incoming().id == existing().id
+          && incoming().user_id == existing().user_id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'labelHi', 'completed', 'sort_order', 'deleted', 'updated_at']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(itemId);
+      }
+
+      match /kit_items/{itemId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(itemId);
+        allow list: if isVerifiedOwner(userId) && resource.data.user_id == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidKitItem(incoming(), userId, itemId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && isValidKitItem(incoming(), userId, itemId)
+          && incoming().id == existing().id
+          && incoming().user_id == existing().user_id
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'quantity', 'expiry', 'deleted', 'updated_at']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(itemId);
+      }
+
+      match /contacts/{itemId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(itemId);
+        allow list: if isVerifiedOwner(userId) && resource.data.user_id == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isValidPersonalContact(incoming(), userId, itemId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(itemId)
+          && isValidPersonalContact(incoming(), userId, itemId)
+          && incoming().id == existing().id
+          && incoming().user_id == existing().user_id
+          && incoming().is_official == existing().is_official
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'labelHi', 'phone', 'deleted', 'updated_at']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(itemId);
+      }
+    }
+  }
+}

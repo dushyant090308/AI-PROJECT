@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Calm Blue blurred pastel map palette */
+  --night: #F4F7FB;
+  --navy: #FFFFFF;
+  --deep-blue: #EBF2FC;
+  --rose: #DC2626;
+  --amber: #1557B0;
+  --text: #0D2D52;
+  --text-muted: #334E68;
+  --on-accent: #FFFFFF;
+
+  /* Semantic app tokens */
+  --bg-canvas: #DCE7F4;
+  --bg-surface: var(--navy);
+  --bg-subtle: rgba(235, 242, 252, 0.75);
+  --text-primary: var(--text);
+  --text-secondary: #1E3A5F;
+  --text-readable-muted: #475569;
+  --border-hairline: #CBD5E1;
+  --accent-teal: var(--amber);
+  --accent-teal-hover: #0F4691;
+  --accent-blue: #0D2D52;
+  --status-amber-bg: #FEF3C7;
+  --status-amber-text: #92400E;
+  --status-amber-border: #F59E0B;
+  --status-red: var(--rose);
+  --status-red-hover: #B91C1C;
+  --status-red-bg: #FEE2E2;
+  --status-red-text: #B91C1C;
+  --status-red-border: #FCA5A5;
+  --status-ok-bg: #DCFCE7;
+  --status-ok-text: #166534;
+  --status-ok-border: #86EFAC;
+  --base-font-size: 18px;
+}
+
+html.font-scale-base {
+  font-size: 18px;
+}
+
+html.font-scale-lg {
+  font-size: 20px;
+}
+
+html.font-scale-xl {
+  font-size: 22px;
+}
+
+html.high-contrast {
+  --night: #000000;
+  --navy: #0A0A0A;
+  --deep-blue: #111827;
+  --rose: #FF4D6D;
+  --amber: #FBBF24;
+  --text: #FFFFFF;
+  --text-muted: #E5E7EB;
+  --on-accent: #000000;
+  --bg-canvas: #000000;
+  --bg-surface: #0A0A0A;
+  --bg-subtle: #171717;
+  --text-primary: #FFFFFF;
+  --text-secondary: #F8FAFC;
+  --text-readable-muted: #F1F5F9;
+  --border-hairline: #FFFFFF;
+  --accent-teal: #FBBF24;
+  --accent-teal-hover: #FDE047;
+  --status-amber-bg: #451A03;
+  --status-amber-text: #FDE68A;
+  --status-amber-border: #FBBF24;
+  --status-red: #FF4D6D;
+  --status-red-hover: #FF758F;
+  --status-red-bg: #450A0A;
+  --status-red-text: #FDA4AF;
+  --status-red-border: #FF4D6D;
+  --status-ok-bg: #052E16;
+  --status-ok-text: #86EFAC;
+  --status-ok-border: #86EFAC;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-canvas);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus ring meeting WCAG 2.2 AA */
+*:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+html.high-contrast *:focus-visible {
+  outline: 3px solid #FDE047;
+  outline-offset: 3px;
+}
+
+/* Depth layers behind the chapters: softly blurred Calm Blue pastel map */
+.backdrop,
+.midground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  --drift: -6vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 72%, rgba(190, 216, 244, 0.92), transparent 46%),
+    radial-gradient(circle at 18% 76%, rgba(198, 221, 245, 0.85), transparent 45%),
+    radial-gradient(circle at 52% 40%, rgba(244, 239, 227, 0.96), rgba(220, 231, 244, 0.92) 72%),
+    #DCE7F4;
+  user-select: none;
+}
+
+.calm-map-svg {
+  width: 112%;
+  height: 112%;
+  margin-left: -6%;
+  margin-top: -4%;
+  object-fit: cover;
+  filter: blur(22px) saturate(0.95);
+  opacity: 0.94;
+  transform: translateZ(0);
+}
+
+.midground {
+  --drift: -16vh;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 20% 82%, rgba(220, 231, 244, 0.45), transparent 48%);
+}
+
+html.high-contrast .backdrop,
+html.high-contrast .midground {
+  background: #000000;
+}
+
+html.high-contrast .calm-map-svg {
+  display: none;
+}
+
+.chapter {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 1.5rem 0.875rem 2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(220, 231, 244, 0.16));
+}
+
+@media (min-width: 640px) {
+  .chapter {
+    padding: 2rem 1.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .chapter {
+    padding: 2.25rem 2rem 2.75rem;
+  }
+}
+
+.chapter + .chapter {
+  background: linear-gradient(180deg, rgba(220, 231, 244, 0.16), rgba(235, 242, 252, 0.35));
+}
+
+html.high-contrast .chapter,
+html.high-contrast .chapter + .chapter {
+  background: transparent;
+}
+
+.chapter-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--amber);
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gradient title: inline-block + padding keep descenders from being clipped */
+.title {
+  display: inline-block;
+  padding-bottom: 0.12em;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #0D2D52, #1557B0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.high-contrast .title {
+  background: none;
+  color: #FFFFFF;
+}
+
+.chapter .chapter-lead {
+  max-width: 38rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .chapter .chapter-lead {
+    font-size: 1.125rem;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  min-height: 48px;
+  max-width: 100%;
+  border: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0D2D52, #1557B0);
+  color: var(--on-accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px rgba(13, 45, 82, 0.32);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+html.high-contrast .button {
+  background: #FBBF24;
+  color: #000000;
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .button {
+    padding: 0.85rem 1.85rem;
+    font-size: 1rem;
+  }
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(13, 45, 82, 0.42);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
+}
+
+/* Reveals start dimmed, never invisible, so content still reads in static captures */
+@keyframes reveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(var(--drift));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .backdrop,
+  .midground {
+    animation: drift linear both;
+    animation-timeline: scroll();
+  }
+
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .midground,
+  .reveal {
+    animation: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion .backdrop,
+html.reduce-motion .midground,
+html.reduce-motion .reveal {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #334E68 !important;
+}
+
+html.high-contrast .leaflet-tile-pane {
+  filter: contrast(1.12) brightness(0.92);
+}

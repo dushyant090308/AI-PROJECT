@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private sync account profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user"],
+          "description": "Standard sync role"
+        },
+        "updated_at": {
+          "type": "string",
+          "description": "ISO-8601 timestamp"
+        }
+      },
+      "required": ["uid", "email", "role", "updated_at"]
+    },
+    "GuideRecord": {
+      "title": "GuideRecord",
+      "description": "Reviewed official disaster preparedness guide (public read, admin-seeded only).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hazard": {
+          "type": "string",
+          "enum": ["flood", "earthquake", "fire", "landslide", "cyclone", "others"]
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "source_url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 300
+        },
+        "reviewed_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": ["id", "hazard", "publisher", "source_url", "reviewed_on"]
+    },
+    "ChecklistItem": {
+      "title": "ChecklistItem",
+      "description": "Per-user hazard preparedness checklist item synced across devices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guide_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hazard": {
+          "type": "string",
+          "enum": ["flood", "earthquake", "fire", "landslide", "cyclone", "others"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "labelHi": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "is_custom": {
+          "type": "boolean"
+        },
+        "sort_order": {
+          "type": "integer"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "user_id",
+        "guide_id",
+        "hazard",
+        "label",
+        "completed",
+        "is_custom",
+        "sort_order",
+        "updated_at"
+      ]
+    },
+    "KitItem": {
+      "title": "KitItem",
+      "description": "Per-user emergency kit supply with 1-999 quantity and optional YYYY-MM-DD expiry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "expiry": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "user_id", "name", "quantity", "updated_at"]
+    },
+    "PersonalContact": {
+      "title": "PersonalContact",
+      "description": "Per-user personal emergency contact validated for Indian mobile or STD landline formats.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^\\+91[1-9]\\d{9,10}$"
+        },
+        "is_official": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["personal"]
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "user_id",
+        "label",
+        "phone",
+        "is_official",
+        "category",
+        "updated_at"
+      ]
+    }
+  },
+  "firestore": {
+    "/guides/{guideId}": {
+      "schema": { "$ref": "#/entities/GuideRecord" },
+      "description": "Public read-only official reviewed hazard guides."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private sync account record."
+    },
+    "/users/{userId}/checklist_items/{itemId}": {
+      "schema": { "$ref": "#/entities/ChecklistItem" },
+      "description": "Owner-only synced hazard checklist items."
+    },
+    "/users/{userId}/kit_items/{itemId}": {
+      "schema": { "$ref": "#/entities/KitItem" },
+      "description": "Owner-only synced emergency kit items."
+    },
+    "/users/{userId}/contacts/{itemId}": {
+      "schema": { "$ref": "#/entities/PersonalContact" },
+      "description": "Owner-only synced personal emergency contacts."
+    }
+  }
+}

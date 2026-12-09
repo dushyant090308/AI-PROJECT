@@ -1,0 +1,11 @@
+{
+  "name": "Remix Disaster Preparedness Assistant",
+  "description": "Offline-first, bilingual (English and Hindi) disaster preparedness assistant with reviewed official guides, per-hazard checklists, expiry-tracked emergency kit, offline contacts, and one-gesture SOS for GLA University \u0026 Mathura.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
